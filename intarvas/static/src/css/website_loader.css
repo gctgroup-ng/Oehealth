@@ -1,0 +1,5 @@
+.o_website_loader_container .o_website_loader_odoo_logo {
+    width: 180px !important;
+    height: 38px !important;
+    background-image: url('/intarvas/static/description/Intarvas_logo.svg') !important;
+}

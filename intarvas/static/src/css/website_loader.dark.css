@@ -1,0 +1,3 @@
+.o_website_loader_container .o_website_loader_odoo_logo {
+    filter: brightness(0) invert(1) !important;
+}

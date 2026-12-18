@@ -33,4 +33,8 @@
 ##############################################################################
 
 # -*- coding: utf-8 -*-
+from . import binary
+from . import database
+from . import home
+from . import html_editor
 from . import webmanifest

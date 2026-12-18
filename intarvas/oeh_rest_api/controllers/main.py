@@ -47,11 +47,6 @@ _logger = logging.getLogger(__name__)
 api_expires_in_minutes = 'intarvas.intarvas_rest_api_token_expires_in'
 
 class intarvasRESTAPIToken(http.Controller):
-    def __init__(self):
-
-        self._token = request.env['oeh.rest.api.token']
-        self._api_expires_in = request.env.ref(api_expires_in_minutes).sudo().value
-
     @http.route('/intarvas/request/token', methods=['GET'], type='http', auth='none', csrf=False)
     def request_token(self, **post):
         """The token URL is generated to authorize the token:

@@ -33,13 +33,35 @@
 ##############################################################################
 
 
+from odoo import http
+from odoo.http import request
 from odoo.addons.web.controllers.webmanifest import WebManifest
+
+from ..brand import BRAND, URL_PREFIX, brand_text, brand_url
+from .utils import is_intarvas_db
 
 
 class IntarvasWebManifest(WebManifest):
 
+    def _get_shortcuts(self):
+        shortcuts = super()._get_shortcuts()
+        if not is_intarvas_db():
+            return shortcuts
+        for shortcut in shortcuts:
+            shortcut['url'] = brand_url(shortcut['url'])
+            shortcut['description'] = brand_text(shortcut['description'])
+        return shortcuts
+
     def _get_webmanifest(self):
         manifest = super()._get_webmanifest()
+        if not is_intarvas_db():
+            return manifest
+        if manifest['name'] == 'Odoo':
+            manifest['name'] = BRAND
+        manifest['scope'] = URL_PREFIX
+        manifest['start_url'] = URL_PREFIX
+        if manifest.get('share_target'):
+            manifest['share_target']['action'] = brand_url(manifest['share_target']['action'])
         manifest['icons'] = [{
             'src': '/intarvas/static/src/img/intarvas-icon-%s.png' % size,
             'sizes': size,
@@ -48,4 +70,22 @@ class IntarvasWebManifest(WebManifest):
         return manifest
 
     def _icon_path(self):
+        if not is_intarvas_db():
+            return super()._icon_path()
         return 'intarvas/static/src/img/intarvas-icon-192x192.png'
+
+    @http.route()
+    def service_worker(self):
+        response = super().service_worker()
+        if not is_intarvas_db():
+            return response
+        response.headers['Service-Worker-Allowed'] = URL_PREFIX
+        body = response.get_data(as_text=True)
+        for quote in ('"', "'", '`'):
+            body = body.replace(quote + '/odoo', quote + URL_PREFIX)
+        response.set_data(body)
+        return response
+
+    @http.route(['/odoo/offline', URL_PREFIX + '/offline'])
+    def offline(self):
+        return super().offline()

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="intarvas_mail_settings_view" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.intarvas.mail</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mail.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='email_servers_setting']" position="attributes">
+                <attribute name="title">Using your own email server is required to send and receive emails.</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="intarvas_picking_type_view" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.intarvas</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//widget[@name='documentation_link'][contains(@path, '/iot/')]/.." position="replace">
+                <div colspan="2">A PDF preview opens by default when the operation is validated.</div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="intarvas_module_form_view" model="ir.ui.view">
+        <field name="name">ir.module.module.form.intarvas</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='author']/.." position="attributes">
+                <attribute name="invisible">author and 'Odoo' in author</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="intarvas_module_list_view" model="ir.ui.view">
+        <field name="name">ir.module.module.list.intarvas</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='author']" position="attributes">
+                <attribute name="invisible">author and 'Odoo' in author</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -33,5 +33,11 @@
 ##############################################################################
 
 # -*- coding: utf-8 -*-
+from . import base
+from . import ir_http
+from . import ir_module
+from . import ir_ui_view
 from . import mail_bot
+from . import mail_thread
 from . import res_users
+from . import website

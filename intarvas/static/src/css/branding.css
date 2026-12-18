@@ -1,0 +1,4 @@
+.o_setting_box:has(.o_enterprise_label),
+.o_kanban_record:has(a[href*="odoo.com/pricing"]) {
+    display: none !important;
+}

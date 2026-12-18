@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="intarvas_website_layout" inherit_id="website.layout">
+        <xpath expr="//meta[@name='generator']" position="attributes">
+            <attribute name="content">intarvAS</attribute>
+        </xpath>
+        <xpath expr="//a[hasclass('o_frontend_to_backend_apps_btn')]" position="attributes">
+            <attribute name="title">Go to your intarvAS Apps</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_frontend_to_backend_apps_menu')]/a" position="attributes">
+            <attribute name="t-attf-href">/emr/action-#{menu['action'] and menu['action'].split(',')[1] or ''}</attribute>
+        </xpath>
+        <xpath expr="//a[hasclass('o_frontend_to_backend_edit_btn')]/img" position="attributes">
+            <attribute name="src">/intarvas/static/src/img/intarvas-icon-192x192.png</attribute>
+        </xpath>
+    </template>
+
+    <template id="intarvas_website_info" inherit_id="website.show_website_info">
+        <xpath expr="//h1/small" position="replace"/>
+        <xpath expr="//a[@href='https://www.odoo.com']/.." position="replace">
+            <p>Information about the <t t-out="res_company.name"/> instance of intarvAS.</p>
+        </xpath>
+        <xpath expr="//span[@t-field='app.author']/.." position="replace">
+            <dd class="text-muted" groups="base.group_no_one">Technical name: <span t-field="app.name"/></dd>
+        </xpath>
+        <xpath expr="//a[contains(@t-att-href, 'odoo.com/app/accounting')]" position="replace">
+            <span t-out="app.shortdesc"/>
+        </xpath>
+    </template>
+
+</odoo>

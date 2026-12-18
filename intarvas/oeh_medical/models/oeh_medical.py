@@ -281,7 +281,7 @@ class intarvasPatient(models.Model):
     admission_count = fields.Integer(compute=_admission_count, string="Admission / Discharge")
     vaccine_count = fields.Integer(compute=_vaccine_count, string="Vaccines")
     invoice_count = fields.Integer(compute=_invoice_count, string="Total Invoices")
-    oeh_patient_user_id = fields.Many2one('res.users', string='Responsible Odoo User')
+    oeh_patient_user_id = fields.Many2one('res.users', string='Responsible intarvAS User')
     emergency_name = fields.Char(string='Person Name')
     emergency_phone = fields.Char(string='Emergency Phone')
     emer_contact_relation = fields.Char(string='Relation')
@@ -545,7 +545,7 @@ class intarvasPhysician(models.Model):
     app_count = fields.Integer(compute=_app_count, string="Appointments")
     prescription_count = fields.Integer(compute=_prescription_count, string="Prescriptions")
     is_pharmacist = fields.Boolean(string='Pharmacist?', default=lambda *a: False)
-    oeh_user_id = fields.Many2one('res.users', string='Responsible Odoo User')
+    oeh_user_id = fields.Many2one('res.users', string='Responsible intarvAS User')
     appointment_type = fields.Selection(APPOINTMENT_TYPE, string='Allow Appointment on?',
                                         default=lambda self: self.env.company.appointment_type)
     staff_type = fields.Selection(STAFF_TYPE, string='Staff')

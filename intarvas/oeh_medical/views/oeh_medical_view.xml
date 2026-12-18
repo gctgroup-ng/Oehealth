@@ -1091,7 +1091,7 @@
                                                    options='{"no_open": True, "no_create": True}'/>
                                         </div>
                                         <field name="website" string="Website" widget="url"
-                                               placeholder="e.g. www.odoo.com"/>
+                                               placeholder="e.g. www.intarvas.com"/>
                                     </group>
                                     <group>
                                         <field name="function" string="Profession" placeholder="e.g. Sales Director"/>
@@ -1594,10 +1594,10 @@
                             </group>
                         </group>
 
-                        <!-- Connection to Odoo native user -->
+                        <!-- Connection to intarvAS user -->
                         <group>
                             <p class="oe_grey" groups="intarvas.group_oeh_medical_manager" colspan="2">
-                                This field will allow to connect medical staff with your preferred Odoo native user.
+                                This field will allow to connect medical staff with your preferred intarvAS user.
                                 Please note that the user you choose here must not be related to any other medical staff.
                             </p>
                         </group>

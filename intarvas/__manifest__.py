@@ -39,12 +39,11 @@
     'author': "IntarvAS",
     'category': 'Generic Modules/Medical',
     'license': 'OPL-1',
-    'summary': 'Odoo EMR & HIS based Medical, Health and Hospital Management Solutions',
-    'depends': ['web', 'base', 'account', 'product', 'uom', 'hr', 'stock', 'account_edi', 'mail_bot', 'web_tour'],
+    'summary': 'EMR & HIS based Medical, Health and Hospital Management Solutions',
+    'depends': ['web', 'base', 'account', 'product', 'uom', 'hr', 'stock', 'account_edi', 'mail_bot', 'web_tour', 'website'],
     'price': 550.00,
     'currency': 'EUR',
     'description': """
-        Odoo Hospital Management System
         Hospital Management System
         Hospital Management
         Patient Management
@@ -193,6 +192,8 @@
 
         # BRANDING
         'oeh_branding/views/oeh_branding_templates.xml',
+        'oeh_branding/views/oeh_branding_views.xml',
+        'oeh_branding/views/website_branding.xml',
         'oeh_branding/data/oeh_branding_data.xml',
     ],
     'assets': {
@@ -208,6 +209,19 @@
             'intarvas/static/src/xml/many2many_tags_display.xml',
             'intarvas/static/src/xml/many2one_avatar_widgets.xml',
             'intarvas/static/src/js/user_menu_items.js',
+            'intarvas/static/src/css/branding.css',
+            'intarvas/static/src/css/website_loader.css',
+            'intarvas/static/src/js/branding/brand_text.js',
+            'intarvas/static/src/js/branding/brand_links.js',
+            'intarvas/static/src/js/branding/brand_webclient.js',
+            'intarvas/static/src/xml/branding.xml',
+        ],
+        'web.assets_web_dark': [
+            'intarvas/static/src/css/website_loader.dark.css',
+        ],
+        'web.assets_frontend': [
+            'intarvas/static/src/js/branding/brand_text.js',
+            'intarvas/static/src/js/branding/brand_links.js',
         ],
     },
     "active": False,
